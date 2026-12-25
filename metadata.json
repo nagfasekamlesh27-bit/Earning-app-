@@ -1,0 +1,6 @@
+{
+  "name": "अर्निंग कोड",
+  "description": "अर्निंग कोड - हिंदी अफिलिएट मार्केटिंग मास्टरी, इंटरैक्टिव इनकम कैलकुलेटर, 3-स्टेप पर्सनलाइज़्ड प्लान क्विज़ और लाइव मास्टरक्लास सीट बुकिंग।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

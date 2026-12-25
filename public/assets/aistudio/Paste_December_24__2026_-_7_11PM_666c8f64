@@ -1,0 +1,671 @@
+```html
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>अर्निंग कोड | घर बैठे ऑनलाइन कमाई का आधुनिक तरीका</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0F',
+                        obsidianCard: 'rgba(20, 20, 30, 0.65)',
+                        emeraldMain: '#10B981',
+                        goldAccent: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0A0A0F;
+            color: #F3F4F6;
+            overflow-x: hidden;
+        }
+        /* ग्लासमॉर्फिज़्म इफ़ेक्ट */
+        .glass-card {
+            background: rgba(20, 22, 34, 0.55);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .glass-nav {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        /* एम्बिएंट बैकग्राउंड ग्लो */
+        .hero-ambient {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 10% 75%, rgba(245, 158, 11, 0.10) 0%, transparent 40%),
+                #0A0A0F;
+        }
+        /* प्रीमियम बटन ग्लो */
+        .btn-emerald {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-emerald:hover {
+            box-shadow: 0 0 36px rgba(16, 185, 129, 0.55);
+            transform: translateY(-2px);
+        }
+        /* कस्टम रेंज स्लाइडर */
+        input[type="range"].luxury-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: #1F2937;
+            outline: none;
+        }
+        input[type="range"].luxury-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 3px solid #0A0A0F;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.75);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"].luxury-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* क्विज़ ऑप्शन सक्रिय स्टेट */
+        .quiz-opt {
+            transition: all 0.2s ease;
+        }
+        .quiz-opt.active {
+            border-color: #10B981;
+            background: rgba(16, 185, 129, 0.14);
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500 selection:text-black">
+
+    <!-- 1. टॉप अर्जेंसी स्ट्रिप + लाइव काउंटडाउन टाइमर -->
+    <div class="w-full bg-gradient-to-r from-emerald-950 via-[#0f172a] to-amber-950 border-b border-emerald-500/20 py-2.5 px-4 text-center relative z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs sm:text-sm font-medium">
+            <span class="inline-flex items-center gap-1.5 text-amber-400 font-bold">
+                <i class="fa-solid fa-fire animate-pulse"></i> अगली फ्री लाइव मास्टरक्लास शुरू होने में:
+            </span>
+            <span id="countdown-timer" class="px-2.5 py-0.5 rounded-md bg-black/60 border border-emerald-500/40 text-emerald-400 font-extrabold tracking-widest">
+                14:59
+            </span>
+            <a href="#quiz-section" class="underline text-white hover:text-emerald-300 font-semibold">अभी सीट बुक करें →</a>
+        </div>
+    </div>
+
+    <!-- 2. स्टिकी नेविगेशन बार -->
+    <header class="sticky top-0 left-0 w-full z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- ब्रांड लोगो -->
+                <a href="#home" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-amber-400 p-[2px]">
+                        <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center text-emerald-400 font-extrabold text-lg">
+                            &lt;/&gt;
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-white tracking-wide leading-none">
+                            अर्निंग <span class="text-emerald-400">कोड</span>
+                        </span>
+                        <span class="block text-[10px] text-amber-400 font-semibold tracking-widest mt-0.5">अफिलिएट मास्टरी</span>
+                    </div>
+                </a>
+
+                <!-- डेस्कटॉप मेन्यू -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#calculator" class="hover:text-emerald-400 transition-colors">इनकम कैलकुलेटर</a>
+                    <a href="#quiz-section" class="hover:text-emerald-400 transition-colors">फ्री क्विज़</a>
+                    <a href="#features" class="hover:text-emerald-400 transition-colors">आपको क्या मिलेगा</a>
+                    <a href="#testimonials" class="hover:text-emerald-400 transition-colors">अनुभव</a>
+                </nav>
+
+                <!-- CTA बटन -->
+                <a href="#quiz-section" class="btn-emerald px-5 py-2.5 rounded-xl text-black font-extrabold text-xs sm:text-sm whitespace-nowrap">
+                    फ्री सीट बुक करें
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. हीरो सेक्शन -->
+    <section id="home" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 hero-ambient overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- बायां हिस्सा -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>2026 का सबसे आधुनिक अफिलिएट सिस्टम</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white leading-[1.2] tracking-tight">
+                        घर बैठे ऑनलाइन कमाएं — <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400">बिना कोई प्रोडक्ट बनाए!</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-2xl">
+                        अपना स्मार्टफोन इस्तेमाल करें, सही डिजिटल टूल्स सीखें और 'अर्निंग कोड' के प्रूवन फ्रेमवर्क से रोज़ाना हाई-क्वालिटी लीड्स और अफिलिएट कमीशन जनरेट करें।
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#quiz-section" class="btn-emerald px-8 py-4 rounded-xl text-black font-extrabold text-base text-center inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> अपनी सही शुरुआत जानें
+                        </a>
+                        <a href="https://wa.me/919527758020?text=Namaste%20Earning%20Code!%20Mujhe%20Affiliate%20Marketing%20ki%20jankari%20chahiye." target="_blank" rel="noopener" class="px-8 py-4 rounded-xl bg-white/5 border border-white/15 hover:border-emerald-400/60 hover:bg-white/10 text-white font-bold text-base text-center inline-flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-xl"></i> WhatsApp पर बात करें
+                        </a>
+                    </div>
+                </div>
+
+                <!-- दायां हिस्सा: ग्लासमॉर्फिक स्टैट्स कार्ड -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-3xl p-7 sm:p-8 relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/20 rounded-full blur-3xl"></div>
+                        <div class="flex items-center justify-between border-b border-white/10 pb-5 mb-6">
+                            <div>
+                                <p class="text-xs text-gray-400 font-medium">कम्युनिटी लाइव रिपोर्ट</p>
+                                <h3 class="text-lg font-bold text-white mt-0.5">अर्निंग कोड डैशबोर्ड</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold border border-emerald-500/30">
+                                <i class="fa-solid fa-arrow-trend-up mr-1"></i> लाइव
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+                                <p class="text-xs text-gray-400">कुल एक्टिव मेंबर्स</p>
+                                <p class="text-2xl sm:text-3xl font-extrabold text-white mt-1">18,400+</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+                                <p class="text-xs text-gray-400">औसत कमीशन दर</p>
+                                <p class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">60% - 75%</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-black/40 border border-white/5 col-span-2 flex items-center justify-between">
+                                <div>
+                                    <p class="text-xs text-gray-400">सफल लीड जनरेशन (पिछला माह)</p>
+                                    <p class="text-2xl font-extrabold text-amber-400 mt-0.5">42,850+ लीड्स</p>
+                                </div>
+                                <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs text-gray-400 text-center flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-emerald-400"></i> 100% पारदर्शी और प्रैक्टिकल ट्रेनिंग सिस्टम
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. इंटरैक्टिव इनकम कैलकुलेटर (Income Calculator) -->
+    <section id="calculator" class="py-20 bg-[#0D0E16] border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-widest">स्मार्ट अनुमान</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">अपनी संभावित मासिक कमाई जांचें</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-2">स्लाइडर को घुमाएं और अपना स्किल लेवल चुनें</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- कंट्रोल्स -->
+                <div class="md:col-span-7 space-y-8">
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label for="hours-slider" class="text-sm sm:text-base font-bold text-white">रोज़ाना काम के घंटे</label>
+                            <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 font-extrabold text-sm">
+                                <span id="hours-display">2</span> घंटे / दिन
+                            </span>
+                        </div>
+                        <input id="hours-slider" type="range" min="1" max="6" value="2" step="1" class="luxury-slider">
+                        <div class="flex justify-between text-xs text-gray-500 mt-2">
+                            <span>1 घंटा</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6 घंटे</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-sm sm:text-base font-bold text-white mb-3">आपका वर्तमान अनुभव / स्किल लेवल</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="skill-buttons">
+                            <button type="button" data-multiplier="7500" class="skill-btn py-3 px-3 rounded-xl border border-emerald-500 bg-emerald-500/15 text-white font-bold text-sm transition-all">
+                                शुरुआती (नया)
+                            </button>
+                            <button type="button" data-multiplier="14500" class="skill-btn py-3 px-3 rounded-xl border border-white/10 bg-black/40 text-gray-300 font-bold text-sm hover:border-emerald-400/50 transition-all">
+                                मध्यम (बेसिक)
+                            </button>
+                            <button type="button" data-multiplier="24000" class="skill-btn py-3 px-3 rounded-xl border border-white/10 bg-black/40 text-gray-300 font-bold text-sm hover:border-emerald-400/50 transition-all">
+                                अनुभवी (प्रो)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- परिणाम कार्ड -->
+                <div class="md:col-span-5 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-emerald-950/70 to-black border border-emerald-500/30 text-center space-y-4">
+                    <p class="text-xs sm:text-sm text-gray-300 font-medium">संभावित मासिक कमाई (अनुमानित)</p>
+                    <div id="income-output" class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-amber-400">
+                        ₹15,000
+                    </div>
+                    <p class="text-[11px] text-gray-400 leading-relaxed">
+                        यह आंकड़ा आपकी नियमितता और लीड कन्वर्ज़न पर आधारित एक अनुमान है।
+                    </p>
+                    <a href="#quiz-section" class="btn-emerald w-full py-3.5 rounded-xl text-black font-extrabold text-sm inline-block">
+                        इस लक्ष्य को पाने का रोडमैप लें
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. इंटरैक्टिव 3-स्टेप लीड जनरेशन क्विज़ -->
+    <section id="quiz-section" class="py-20 lg:py-24 hero-ambient">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">पर्सनलाइज़्ड प्लान</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">अपनी सही शुरुआत जानें</h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-2">सिर्फ़ 2 छोटे सवालों के जवाब दें और अपना फ्री मास्टरक्लास लिंक पाएं।</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative">
+                <!-- प्रोग्रेस बार -->
+                <div class="mb-8">
+                    <div class="flex justify-between text-xs font-semibold text-gray-400 mb-2">
+                        <span id="step-label">स्टेप 1 / 3</span>
+                        <span id="progress-text">33% पूर्ण</span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
+                        <div id="quiz-progress" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-300" style="width: 33%;"></div>
+                    </div>
+                </div>
+
+                <!-- स्टेप 1: वर्तमान स्थिति -->
+                <div id="quiz-step-1" class="space-y-6">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white text-center">अभी आप क्या कर रहे हैं?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" data-step="1" data-val="छात्र" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center gap-3 hover:border-emerald-400/50">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-graduation-cap"></i></span>
+                            छात्र (Student)
+                        </button>
+                        <button type="button" data-step="1" data-val="नौकरीपेशा" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center gap-3 hover:border-emerald-400/50">
+                            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-briefcase"></i></span>
+                            नौकरीपेशा (Job)
+                        </button>
+                        <button type="button" data-step="1" data-val="गृहिणी" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center gap-3 hover:border-emerald-400/50">
+                            <span class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-house-user"></i></span>
+                            गृहिणी (Homemaker)
+                        </button>
+                        <button type="button" data-step="1" data-val="बिज़नेस" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center gap-3 hover:border-emerald-400/50">
+                            <span class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-store"></i></span>
+                            बिज़नेस (Business)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- स्टेप 2: मासिक लक्ष्य -->
+                <div id="quiz-step-2" class="hidden space-y-6">
+                    <h3 class="text-xl sm:text-2xl font-bold text-white text-center">आपका मासिक इनकम लक्ष्य क्या है?</h3>
+                    <div class="grid grid-cols-1 gap-3.5">
+                        <button type="button" data-step="2" data-val="₹15,000 - ₹30,000" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center justify-between hover:border-emerald-400/50">
+                            <span>₹15,000 - ₹30,000 / महीना</span>
+                            <i class="fa-solid fa-arrow-right text-emerald-400"></i>
+                        </button>
+                        <button type="button" data-step="2" data-val="₹50,000+" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center justify-between hover:border-emerald-400/50">
+                            <span>₹50,000+ / महीना</span>
+                            <i class="fa-solid fa-arrow-right text-emerald-400"></i>
+                        </button>
+                        <button type="button" data-step="2" data-val="₹1 लाख+" class="quiz-opt p-4 rounded-2xl border border-white/10 bg-black/40 text-gray-200 font-bold flex items-center justify-between hover:border-emerald-400/50">
+                            <span>₹1 लाख+ / महीना</span>
+                            <i class="fa-solid fa-arrow-right text-emerald-400"></i>
+                        </button>
+                    </div>
+                    <button type="button" id="back-to-step-1" class="text-xs text-gray-400 hover:text-white underline">
+                        ← वापस पिछले सवाल पर जाएं
+                    </button>
+                </div>
+
+                <!-- स्टेप 3: पर्सनलाइज़्ड मैसेज + लीड फॉर्म -->
+                <div id="quiz-step-3" class="hidden space-y-6">
+                    <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-center">
+                        <p class="text-emerald-400 font-extrabold text-sm sm:text-base">
+                            <i class="fa-solid fa-circle-check mr-1"></i> बढ़िया! आपका पर्सनलाइज़्ड प्लान तैयार है
+                        </p>
+                        <p id="quiz-summary" class="text-xs sm:text-sm text-gray-300 mt-1"></p>
+                    </div>
+
+                    <form id="quiz-lead-form" class="space-y-4" novalidate>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">आपका पूरा नाम *</label>
+                            <input type="text" id="lead-name" placeholder="उदा. राहुल वर्मा" class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">WhatsApp नंबर (10 अंक) *</label>
+                            <input type="tel" id="lead-phone" placeholder="उदा. 9876543210" class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">ईमेल आईडी *</label>
+                            <input type="email" id="lead-email" placeholder="उदा. rahul@example.com" class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-500 focus:outline-none focus:border-emerald-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-300 mb-1.5">राज्य चुनें *</label>
+                            <select id="lead-state" class="w-full px-4 py-3.5 rounded-xl bg-black/60 border border-white/15 text-white focus:outline-none focus:border-emerald-400 text-sm">
+                                <option value="" class="bg-[#0A0A0F] text-gray-400">-- अपना राज्य चुनें --</option>
+                                <option value="मध्य प्रदेश" class="bg-[#0A0A0F]">मध्य प्रदेश (Madhya Pradesh)</option>
+                                <option value="उत्तर प्रदेश" class="bg-[#0A0A0F]">उत्तर प्रदेश (Uttar Pradesh)</option>
+                                <option value="महाराष्ट्र" class="bg-[#0A0A0F]">महाराष्ट्र (Maharashtra)</option>
+                                <option value="दिल्ली" class="bg-[#0A0A0F]">दिल्ली (Delhi)</option>
+                                <option value="राजस्थान" class="bg-[#0A0A0F]">राजस्थान (Rajasthan)</option>
+                                <option value="बिहार" class="bg-[#0A0A0F]">बिहार (Bihar)</option>
+                                <option value="गुजरात" class="bg-[#0A0A0F]">गुजरात (Gujarat)</option>
+                                <option value="हरियाणा" class="bg-[#0A0A0F]">हरियाणा (Haryana)</option>
+                                <option value="पंजाब" class="bg-[#0A0A0F]">पंजाब (Punjab)</option>
+                                <option value="उत्तराखंड" class="bg-[#0A0A0F]">उत्तराखंड (Uttarakhand)</option>
+                                <option value="झारखंड" class="bg-[#0A0A0F]">झारखंड (Jharkhand)</option>
+                                <option value="छत्तीसगढ़" class="bg-[#0A0A0F]">छत्तीसगढ़ (Chhattisgarh)</option>
+                                <option value="पश्चिम बंगाल" class="bg-[#0A0A0F]">पश्चिम बंगाल (West Bengal)</option>
+                                <option value="हिमाचल प्रदेश" class="bg-[#0A0A0F]">हिमाचल प्रदेश (Himachal Pradesh)</option>
+                                <option value="जम्मू और कश्मीर" class="bg-[#0A0A0F]">जम्मू और कश्मीर (Jammu &amp; Kashmir)</option>
+                                <option value="कर्नाटक" class="bg-[#0A0A0F]">कर्नाटक (Karnataka)</option>
+                                <option value="तमिलनाडु" class="bg-[#0A0A0F]">तमिलनाडु (Tamil Nadu)</option>
+                                <option value="तेलंगाना" class="bg-[#0A0A0F]">तेलंगाना (Telangana)</option>
+                                <option value="आंध्र प्रदेश" class="bg-[#0A0A0F]">आंध्र प्रदेश (Andhra Pradesh)</option>
+                                <option value="केरल" class="bg-[#0A0A0F]">केरल (Kerala)</option>
+                                <option value="ओडिशा" class="bg-[#0A0A0F]">ओडिशा (Odisha)</option>
+                                <option value="असम" class="bg-[#0A0A0F]">असम (Assam)</option>
+                                <option value="गोवा" class="bg-[#0A0A0F]">गोवा (Goa)</option>
+                                <option value="चंडीगढ़" class="bg-[#0A0A0F]">चंडीगढ़ (Chandigarh)</option>
+                                <option value="अन्य राज्य/केंद्र शासित प्रदेश" class="bg-[#0A0A0F]">अन्य राज्य / केंद्र शासित प्रदेश</option>
+                            </select>
+                        </div>
+                        <p id="quiz-error" class="hidden text-xs text-rose-400 font-medium"></p>
+                        <button type="submit" class="btn-emerald w-full py-4 rounded-xl text-black font-extrabold text-base">
+                            मेरा फ्री प्लान और सीट बुक करें →
+                        </button>
+                    </form>
+                </div>
+
+                <!-- कन्फ़र्मेशन स्क्रीन -->
+                <div id="quiz-success" class="hidden text-center space-y-5 py-4">
+                    <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-white">आपकी फ्री सीट कन्फ़र्म हो गई है!</h3>
+                    <p id="final-success-text" class="text-sm text-gray-300 leading-relaxed"></p>
+                    <a id="whatsapp-confirm-btn" href="https://wa.me/919527758020" target="_blank" rel="noopener" class="w-full py-4 rounded-xl bg-[#25D366] hover:bg-[#1db954] text-black font-extrabold text-base inline-flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i> तुरंत WhatsApp ग्रुप से जुड़ें
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. आपको क्या मिलेगा? (4 फीचर कार्ड्स) -->
+    <section id="features" class="py-20 bg-[#0D0E16] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-amber-400 font-bold text-xs sm:text-sm uppercase tracking-widest">आपका लाभ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">आपको क्या मिलेगा?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">स्टेप-बाय-स्टेप रोडमैप</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">बिल्कुल शुरुआत से पहली सेल और लीड जनरेशन तक का आसान ब्लूप्रिंट।</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">रेडी-टू-यूज़ कंटेंट</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">तैयार पोस्ट, स्क्रिप्ट और रील्स टेम्पलेट्स ताकि आपका समय बचे।</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover:border-emerald-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">डेली WhatsApp सपोर्ट</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">हर रोज़ गाइडेंस, सवालों के जवाब और एक्टिव कम्युनिटी मेंटरशिप।</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 hover:border-amber-500/40 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% फ्री मास्टरक्लास</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">बिना कोई फीस दिए लाइव सेशन में पूरा अफिलिएट सिस्टम समझें।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 3 वास्तविक हिंदी टेस्टिमोनियल्स -->
+    <section id="testimonials" class="py-20 hero-ambient">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-emerald-400 font-bold text-xs sm:text-sm uppercase tracking-widest">रियल फीडबैक</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">हमारे मेंबर्स क्या कहते हैं</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                            "मुझे पहले लीड जनरेशन समझ नहीं आता था। अर्निंग कोड के रेडी-टू-यूज़ कंटेंट और रोडमैप से अब मेरी पढ़ाई के साथ अच्छी पॉकेट मनी निकल आती है।"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center">आ</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">आकाश वर्मा</div>
+                            <div class="text-xs text-gray-400">भोपाल, मध्य प्रदेश</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                            "घर संभालने के बाद रोज़ 2 घंटे फ़ोन पर काम करके सीखना बहुत आसान रहा। डेली WhatsApp सपोर्ट की वजह से कभी कोई दिक्कत नहीं आई।"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center">ने</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">नेहा जोशी</div>
+                            <div class="text-xs text-gray-400">पुणे, महाराष्ट्र</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex text-amber-400 text-sm mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-6">
+                            "मेरी प्राइवेट जॉब के साथ एक्स्ट्रा इनकम शुरू करने का यह सबसे सही तरीका लगा। सब कुछ बिल्कुल साफ और हिंदी में समझाया गया है।"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center">वि</div>
+                        <div>
+                            <div class="text-sm font-bold text-white">विकास सिंह</div>
+                            <div class="text-xs text-gray-400">पटना, बिहार</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. फ़ूटर और डिस्क्लेमर -->
+    <footer class="py-10 bg-[#07070A] border-t border-white/5 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-3">
+            <div class="text-sm font-bold text-gray-300">© 2026 अर्निंग कोड (Earning Code). सर्वाधिकार सुरक्षित।</div>
+            <p class="text-xs text-gray-500 leading-relaxed">
+                <strong>अस्वीकरण (Disclaimer):</strong> यह वेबसाइट केवल शैक्षिक और प्रशिक्षण उद्देश्यों के लिए है। अफिलिएट मार्केटिंग से होने वाली कमाई आपकी मेहनत, समय, स्किल और नियमितता पर निर्भर करती है। हम किसी भी निश्चित कमाई की गारंटी नहीं देते।
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. लाइव काउंटडाउन टाइमर (14:59 से शुरू)
+        let totalSeconds = 14 * 60 + 59;
+        const timerEl = document.getElementById('countdown-timer');
+        setInterval(() => {
+            if (totalSeconds <= 0) totalSeconds = 14 * 60 + 59;
+            const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            const secs = String(totalSeconds % 60).padStart(2, '0');
+            timerEl.textContent = `${mins}:${secs}`;
+            totalSeconds--;
+        }, 1000);
+
+        // 2. इंटरैक्टिव इनकम कैलकुलेटर
+        const hoursSlider = document.getElementById('hours-slider');
+        const hoursDisplay = document.getElementById('hours-display');
+        const incomeOutput = document.getElementById('income-output');
+        const skillButtons = document.querySelectorAll('.skill-btn');
+        let currentMultiplier = 7500;
+
+        function updateIncome() {
+            const hrs = parseInt(hoursSlider.value, 10);
+            hoursDisplay.textContent = hrs;
+            const amount = hrs * currentMultiplier;
+            incomeOutput.textContent = '₹' + amount.toLocaleString('en-IN');
+        }
+
+        hoursSlider.addEventListener('input', updateIncome);
+        skillButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                skillButtons.forEach(b => {
+                    b.classList.remove('border-emerald-500', 'bg-emerald-500/15', 'text-white');
+                    b.classList.add('border-white/10', 'bg-black/40', 'text-gray-300');
+                });
+                btn.classList.remove('border-white/10', 'bg-black/40', 'text-gray-300');
+                btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-white');
+                currentMultiplier = parseInt(btn.dataset.multiplier, 10);
+                updateIncome();
+            });
+        });
+
+        // 3. इंटरैक्टिव 3-स्टेप लीड जनरेशन क्विज़
+        const quizState = { status: '', goal: '' };
+        const step1 = document.getElementById('quiz-step-1');
+        const step2 = document.getElementById('quiz-step-2');
+        const step3 = document.getElementById('quiz-step-3');
+        const successBox = document.getElementById('quiz-success');
+        const progressBar = document.getElementById('quiz-progress');
+        const stepLabel = document.getElementById('step-label');
+        const progressText = document.getElementById('progress-text');
+        const quizSummary = document.getElementById('quiz-summary');
+
+        function setProgress(step) {
+            const map = { 1: 33, 2: 66, 3: 100 };
+            progressBar.style.width = map[step] + '%';
+            stepLabel.textContent = `स्टेप ${step} / 3`;
+            progressText.textContent = `${map[step]}% पूर्ण`;
+        }
+
+        document.querySelectorAll('.quiz-opt').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const step = opt.dataset.step;
+                const val = opt.dataset.val;
+                if (step === '1') {
+                    quizState.status = val;
+                    step1.classList.add('hidden');
+                    step2.classList.remove('hidden');
+                    setProgress(2);
+                } else if (step === '2') {
+                    quizState.goal = val;
+                    step2.classList.add('hidden');
+                    step3.classList.remove('hidden');
+                    setProgress(3);
+                    quizSummary.textContent = `एक ${quizState.status} के रूप में ${quizState.goal} का लक्ष्य पाने के लिए नीचे अपनी जानकारी भरें।`;
+                }
+            });
+        });
+
+        document.getElementById('back-to-step-1').addEventListener('click', () => {
+            step2.classList.add('hidden');
+            step1.classList.remove('hidden');
+            setProgress(1);
+        });
+
+        // क्विज़ फॉर्म सबमिशन और वैलिडेशन
+        document.getElementById('quiz-lead-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('lead-name').value.trim();
+            const phone = document.getElementById('lead-phone').value.trim().replace(/\D/g, '');
+            const email = document.getElementById('lead-email').value.trim();
+            const state = document.getElementById('lead-state').value;
+            const errorEl = document.getElementById('quiz-error');
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!name || phone.length !== 10) {
+                errorEl.textContent = 'कृपया अपना सही नाम और 10 अंकों का WhatsApp नंबर दर्ज करें।';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!email || !emailPattern.test(email)) {
+                errorEl.textContent = 'कृपया एक सही ईमेल आईडी (Email ID) दर्ज करें।';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            if (!state) {
+                errorEl.textContent = 'कृपया सूची में से अपना राज्य (State) चुनें।';
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            step3.classList.add('hidden');
+            successBox.classList.remove('hidden');
+
+            document.getElementById('final-success-text').textContent =
+                `धन्यवाद ${name} (${state})! आपका (${quizState.status} | लक्ष्य: ${quizState.goal}) फ्री मास्टरक्लास लिंक आपके ईमेल (${email}) पर भेज दिया गया है। नीचे दिए गए बटन पर क्लिक करके तुरंत हमारे WhatsApp ग्रुप से जुड़ जाएं।`;
+
+            const msg = encodeURIComponent(`Namaste Earning Code! Mera naam ${name} hai.\nEmail: ${email}\nState: ${state}\nStatus: ${quizState.status}\nMonthly Goal: ${quizState.goal}\nMujhe free masterclass link chahiye.`);
+            document.getElementById('whatsapp-confirm-btn').href = `https://wa.me/919527758020?text=${msg}`;
+        });
+    </script>
+</body>
+</html>
+```

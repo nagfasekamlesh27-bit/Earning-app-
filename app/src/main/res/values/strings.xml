@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">अर्निंग कोड</string>
+    <string name="brand_title_first">अर्निंग </string>
+    <string name="brand_title_second">कोड</string>
+    <string name="brand_subtitle">अफिलिएट मास्टरी</string>
+
+    <!-- Urgency Timer Strip -->
+    <string name="urgency_label">अगली फ्री लाइव मास्टरक्लास:</string>
+    <string name="urgency_cta">सीट बुक करें →</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">होम</string>
+    <string name="nav_calculator">कैलकुलेटर</string>
+    <string name="nav_quiz">फ्री प्लान</string>
+    <string name="nav_benefits">लाभ</string>
+
+    <!-- Hero Section -->
+    <string name="hero_badge">2026 का सबसे आधुनिक अफिलिएट सिस्टम</string>
+    <string name="hero_title_line1">घर बैठे ऑनलाइन कमाएं —</string>
+    <string name="hero_title_highlight">बिना कोई प्रोडक्ट बनाए!</string>
+    <string name="hero_subtitle">अपना स्मार्टफोन इस्तेमाल करें, सही डिजिटल टूल्स सीखें और \'अर्निंग कोड\' के प्रूवन फ्रेमवर्क से रोज़ाना हाई-क्वालिटी लीड्स और अफिलिएट कमीशन जनरेट करें।</string>
+    <string name="hero_cta_primary">अपनी सही शुरुआत जानें</string>
+    <string name="hero_cta_whatsapp">WhatsApp पर बात करें</string>
+    <string name="hero_cta_header">फ्री सीट बुक करें</string>
+
+    <!-- Community Live Dashboard -->
+    <string name="dashboard_eyebrow">कम्युनिटी लाइव रिपोर्ट</string>
+    <string name="dashboard_title">अर्निंग कोड डैशबोर्ड</string>
+    <string name="dashboard_live_badge">लाइव</string>
+    <string name="stat_members_label">कुल एक्टिव मेंबर्स</string>
+    <string name="stat_members_value">18,400+</string>
+    <string name="stat_commission_label">औसत कमीशन दर</string>
+    <string name="stat_commission_value">60% - 75%</string>
+    <string name="stat_leads_label">सफल लीड जनरेशन (पिछला माह)</string>
+    <string name="stat_leads_value">42,850+ लीड्स</string>
+    <string name="dashboard_trust_note">100% पारदर्शी और प्रैक्टिकल ट्रेनिंग सिस्टम</string>
+
+    <!-- Income Calculator -->
+    <string name="calc_eyebrow">स्मार्ट अनुमान</string>
+    <string name="calc_title">अपनी संभावित मासिक कमाई जांचें</string>
+    <string name="calc_subtitle">स्लाइडर को घुमाएं और अपना स्किल लेवल चुनें</string>
+    <string name="calc_hours_label">रोज़ाना काम के घंटे</string>
+    <string name="calc_hours_unit">%1$d घंटे / दिन</string>
+    <string name="calc_hours_min">1 घंटा</string>
+    <string name="calc_hours_max">6 घंटे</string>
+    <string name="calc_skill_label">आपका वर्तमान अनुभव / स्किल लेवल</string>
+    <string name="calc_skill_beginner">शुरुआती (नया)</string>
+    <string name="calc_skill_intermediate">मध्यम (बेसिक)</string>
+    <string name="calc_skill_pro">अनुभवी (प्रो)</string>
+    <string name="calc_result_label">संभावित मासिक कमाई (अनुमानित)</string>
+    <string name="calc_result_disclaimer">यह आंकड़ा आपकी नियमितता और लीड कन्वर्ज़न पर आधारित एक अनुमान है।</string>
+    <string name="calc_cta">इस लक्ष्य को पाने का रोडमैप लें</string>
+    <string name="calc_annual_label">वार्षिक अनुमान</string>
+    <string name="calc_daily_label">दैनिक औसत</string>
+
+    <!-- Quiz Section -->
+    <string name="quiz_eyebrow">पर्सनलाइज़्ड प्लान</string>
+    <string name="quiz_title">अपनी सही शुरुआत जानें</string>
+    <string name="quiz_subtitle">सिर्फ़ 2 छोटे सवालों के जवाब दें और अपना फ्री मास्टरक्लास लिंक पाएं।</string>
+    <string name="quiz_step_label">स्टेप %1$d / 3</string>
+    <string name="quiz_progress_label">%1$d%% पूर्ण</string>
+    <string name="quiz_step1_q">अभी आप क्या कर रहे हैं?</string>
+    <string name="quiz_status_student">छात्र (Student)</string>
+    <string name="quiz_status_job">नौकरीपेशा (Job)</string>
+    <string name="quiz_status_homemaker">गृहिणी (Homemaker)</string>
+    <string name="quiz_status_business">बिज़नेस (Business)</string>
+    <string name="quiz_step2_q">आपका मासिक इनकम लक्ष्य क्या है?</string>
+    <string name="quiz_goal_1">₹15,000 - ₹30,000 / महीना</string>
+    <string name="quiz_goal_2">₹50,000+ / महीना</string>
+    <string name="quiz_goal_3">₹1 लाख+ / महीना</string>
+    <string name="quiz_back">← वापस पिछले सवाल पर जाएं</string>
+    <string name="quiz_plan_ready">बढ़िया! आपका पर्सनलाइज़्ड प्लान तैयार है</string>
+    <string name="quiz_summary">एक %1$s के रूप में %2$s का लक्ष्य पाने के लिए नीचे अपनी जानकारी भरें।</string>
+    <string name="form_name_label">आपका पूरा नाम *</string>
+    <string name="form_name_placeholder">उदा. राहुल वर्मा</string>
+    <string name="form_phone_label">WhatsApp नंबर (10 अंक) *</string>
+    <string name="form_phone_placeholder">उदा. 9876543210</string>
+    <string name="form_email_label">ईमेल आईडी *</string>
+    <string name="form_email_placeholder">उदा. rahul@example.com</string>
+    <string name="form_state_label">राज्य चुनें *</string>
+    <string name="form_state_placeholder">-- अपना राज्य चुनें --</string>
+    <string name="form_submit">मेरा फ्री प्लान और सीट बुक करें →</string>
+    <string name="err_name_phone">कृपया अपना सही नाम और 10 अंकों का WhatsApp नंबर दर्ज करें।</string>
+    <string name="err_email">कृपया एक सही ईमेल आईडी (Email ID) दर्ज करें।</string>
+    <string name="err_state">कृपया सूची में से अपना राज्य (State) चुनें।</string>
+    <string name="success_title">आपकी फ्री सीट कन्फ़र्म हो गई है!</string>
+    <string name="success_body">धन्यवाद %1$s (%2$s)! आपका (%3$s | लक्ष्य: %4$s) फ्री मास्टरक्लास लिंक आपके ईमेल (%5$s) पर भेज दिया गया है। नीचे दिए गए बटन पर क्लिक करके तुरंत हमारे WhatsApp ग्रुप से जुड़ जाएं।</string>
+    <string name="success_whatsapp_cta">तुरंत WhatsApp ग्रुप से जुड़ें</string>
+    <string name="success_edit_cta">जानकारी बदलें / नया प्लान बनाएं</string>
+
+    <!-- Features Section -->
+    <string name="features_eyebrow">आपका लाभ</string>
+    <string name="features_title">आपको क्या मिलेगा?</string>
+    <string name="feature_1_title">स्टेप-बाय-स्टेप रोडमैप</string>
+    <string name="feature_1_desc">बिल्कुल शुरुआत से पहली सेल और लीड जनरेशन तक का आसान ब्लूप्रिंट।</string>
+    <string name="feature_2_title">रेडी-टू-यूज़ कंटेंट</string>
+    <string name="feature_2_desc">तैयार पोस्ट, स्क्रिप्ट और रील्स टेम्पलेट्स ताकि आपका समय बचे।</string>
+    <string name="feature_3_title">डेली WhatsApp सपोर्ट</string>
+    <string name="feature_3_desc">हर रोज़ गाइडेंस, सवालों के जवाब और एक्टिव कम्युनिटी मेंटरशिप।</string>
+    <string name="feature_4_title">100% फ्री मास्टरक्लास</string>
+    <string name="feature_4_desc">बिना कोई फीस दिए लाइव सेशन में पूरा अफिलिएट सिस्टम समझें।</string>
+
+    <!-- Testimonials -->
+    <string name="testimonials_eyebrow">रियल फीडबैक</string>
+    <string name="testimonials_title">हमारे मेंबर्स क्या कहते हैं</string>
+
+    <!-- Footer & Disclaimer -->
+    <string name="footer_copyright">© 2026 अर्निंग कोड (Earning Code). सर्वाधिकार सुरक्षित।</string>
+    <string name="footer_disclaimer_title">अस्वीकरण (Disclaimer):</string>
+    <string name="footer_disclaimer_body">यह ऐप केवल शैक्षिक और प्रशिक्षण उद्देश्यों के लिए है। अफिलिएट मार्केटिंग से होने वाली कमाई आपकी मेहनत, समय, स्किल और नियमितता पर निर्भर करती है। हम किसी भी निश्चित कमाई की गारंटी नहीं देते।</string>
+    <string name="cd_brand_logo">अर्निंग कोड लोगो</string>
+    <string name="cd_hero_banner">अर्निंग कोड डिजिटल ग्रोथ बैनर</string>
+    <string name="cd_roadmap_banner">आपका पर्सनलाइज़्ड रोडमैप बैनर</string>
+    <string name="cd_share_app">शेयर करें</string>
+    <string name="whatsapp_unavailable">WhatsApp या ब्राउज़र नहीं मिला</string>
+    <string name="share_text">अर्निंग कोड (Earning Code) - घर बैठे ऑनलाइन कमाई और अफिलिएट मार्केटिंग सीखने का आधुनिक हिंदी प्लेटफॉर्म।</string>
+    <string name="roadmap_steps_title">आपका शुरुआती एक्शन रोडमैप</string>
+</resources>
